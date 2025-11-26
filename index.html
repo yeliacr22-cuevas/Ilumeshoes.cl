@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilume Shoes | Zapatos, Sandalias y Botas</title>
+
+  <!-- 
+    🎨 COLORES Y ESTILOS LISTOS PARA GITHUB PAGES
+    - No requiere archivos externos
+    - Todo va inline para máxima compatibilidad
+  -->
+
+  <style>
+    :root {
+      --beige: #f5e9dd;
+      --beige-soft: #f9f1e7;
+      --black: #111111;
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f3f4f6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #ffffffee;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 1rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .logo span {
+      background: var(--beige);
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      margin-left: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--black);
+      color: var(--black);
+    }
+
+    .btn-outline:hover {
+      background: var(--black);
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 3rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+    }
+
+    @media(max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: white;
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-title span {
+      background: var(--beige);
+      padding: 0 6px;
+      border-radius: 6px;
+    }
+
+    .hero-subtitle {
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 1.4rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+    }
+
+    /* SECTION TITLES */
+
+    .section {
+      padding: 2.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* PRODUCT GRID */
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    @media(max-width: 900px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+      border-color: var(--black);
+    }
+
+    .product-image {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: var(--beige-soft);
+    }
+
+    .product-body {
+      padding: 0.7rem 1rem;
+    }
+
+    .product-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+
+    .product-bottom {
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media(max-width: 900px) {
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-highlight {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 1rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      background: var(--black);
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    /* CONTACT SECTION */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media(max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--black);
+    }
+
+    footer {
+      margin-top: 3rem;
+      background: white;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <div class="logo">Ilume Shoes <span>FOOTWEAR</span></div>
+
+    <nav class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Colección</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a href="#productos" class="btn btn-outline">Ver colección</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="inicio" class="container hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Ilume Shoes · Calzado neutro</div>
+
+      <h1 class="hero-title">
+        Eleva tu estilo con <span>calzado que ilumina</span>.
+      </h1>
+
+      <p class="hero-subtitle">
+        Zapatos, sandalias y botas en colores beige, blanco y negro que combinan con todo.
+      </p>
+
+      <!-- HERO BUTTONS -->
+      <div class="hero-actions">
+        <a href="#productos" class="btn btn-primary">Ver modelos</a>
+        <a href="#contacto" class="btn btn-outline">Hacer pedido</a>
+
+        <!-- WHATSAPP BUTTON -->
+        <a href="https://wa.me/56912345678" target="_blank" class="btn btn-primary">
+          💬 Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <h3>Ilume Shoes · Online</h3>
+      <p>Ejemplo de cómo verá tu tienda el cliente.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div><strong>+50</strong><br>Modelos</div>
+        <div><strong>24/7</strong><br>Disponible</div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="container section">
+  <h2 class="section-title">Colección destacada</h2>
+  <p class="section-sub">Edita los productos, precios y fotos desde este archivo.</p>
+
+  <!-- PRODUCT WHATSAPP BUTTON -->
+  <a href="https://wa.me/56912345678" target="_blank" class="btn btn-primary" style="margin-bottom:1rem; display:inline-block;">
+    💬 Pedir por WhatsApp
+  </a>
+
+  <div class="products-grid">
+    <!-- PRODUCTOS -->
+    <article class="product-card">
+      <div class="product-image">👟</div>
+      <div class="product-body">
+        <div class="product-name">Sneakers blancos</div>
+        <div class="product-desc">Combinan con todo.</div>
+      </div>
+      <div class="product-bottom">
+        <span>$39.990</span>
+        <span>Unisex</span>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">👠</div>
+      <div class="product-body">
+        <div class="product-name">Tacones nude</div>
+        <div class="product-desc">Elegantes y cómodos.</div>
+      </div>
+      <div class="product-bottom">
+        <span>$34.990</span>
+        <span>Best seller</span>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">🥾</div>
+      <div class="product-body">
+        <div class="product-name">Botas negras urbanas</div>
+        <div class="product-desc">Perfectas para invierno.</div>
+      </div>
+      <div class="product-bottom">
+        <span>$44.990</span>
+        <span>Stock</span>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-image">🩴</div>
+      <div class="product-body">
+        <div class="product-name">Sandalias Ilume</div>
+        <div class="product-desc">Cómodas y frescas.</div>
+      </div>
+      <div class="product-bottom">
+        <span>$24.990</span>
+        <span>Verano</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="container section">
+  <h2 class="section-title">Sobre Ilume Shoes</h2>
+  <p class="section-sub">Tu historia, tu estilo, tu calzado.</p>
+
+  <div class="about">
+    <div>
+      <p>
+        Ilume Shoes nació con la misión de ofrecer calzado moderno, cómodo y en tonos neutros que nunca pasan de moda.
+      </p>
+      <p>
+        Personaliza este texto para contar tu historia real.
+      </p>
+
+      <!-- WHATSAPP BUTTON -->
+      <a href="https://wa.me/56912345678" target="_blank" class="btn btn-primary" style="margin-top:1rem; display:inline-block;">
+        💬 Consultar por WhatsApp
+      </a>
+    </div>
+
+    <aside class="about-highlight">
+      <strong>¿Por qué elegir Ilume Shoes?</strong>
+      <br><br>
+      <span class="dot"></span> Estilo neutro que combina con todo.<br>
+      <span class="dot"></span> Modelos cómodos para usar todo el día.<br>
+      <span class="dot"></span> Atención personalizada.<br>
+      <span class="dot"></span> Envíos a todo Chile (personalizable).
+    </aside>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="container section">
+  <h2 class="section-title">Contacto y pedidos</h2>
+  <p class="section-sub">Escríbenos para consultar tallas y disponibilidad.</p>
+
+  <div class="contact-grid">
+    <form onsubmit="event.preventDefault(); alert('Formulario de ejemplo.');">
+      <input type="text" placeholder="Nombre" required>
+      <input type="email" placeholder="Correo" required>
+      <textarea placeholder="Tu mensaje..." rows="4"></textarea>
+      <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+    </form>
+
+    <div>
+      <p><strong>WhatsApp:</strong> +56 9 1234 5678</p>
+      <p><strong>Email:</strong> contacto@ilumeshoes.com</p>
+      <p><strong>Instagram:</strong> @ilumeshoes</p>
+
+      <!-- WHATSAPP BUTTON -->
+      <a href="https://wa.me/56912345678" target="_blank" class="btn btn-primary" style="margin-top:1rem; display:inline-block;">
+        💬 Enviar mensaje por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © <span id="year"></span> Ilume Shoes — Todos los derechos reservados.
+  <br><br>
+
+  <!-- WHATSAPP BUTTON -->
+  <a href="https://wa.me/56912345678" target="_blank" class="btn btn-primary" style="display:inline-block; margin-top:1rem;">
+    💬 WhatsApp Ilume Shoes
+  </a>
+</footer>
+
+<script>
+  // Año automático
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
